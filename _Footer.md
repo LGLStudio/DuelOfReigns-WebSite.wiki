@@ -1,1 +1,2 @@
-`<a href="https://duel-of-reigns-web-site.vercel.app/home">Duel Of Reigns</a>`
+[Duel of Reigns](https://duel-of-reigns-web-site.vercel.app/home)
+
