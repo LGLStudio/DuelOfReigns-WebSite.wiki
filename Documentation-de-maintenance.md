@@ -1,8 +1,6 @@
-# Documentation de Maintenance
 
 ## Rapports d'incident
 Pour consulter les rapports d'incident voir [Voir la page Gestion des Incidents](Rapports-d'incident)
-
 
 ## Objectifs
 Cette documentation de maintenance vise à fournir des directives claires pour la gestion des incidents, la mise à jour des composants, et les procédures de maintenance régulières pour assurer la fiabilité, la disponibilité et la performance du site vitrine et des services associés (frontend sur Vercel, backend sur AWS EC2, et intégration Stripe).
