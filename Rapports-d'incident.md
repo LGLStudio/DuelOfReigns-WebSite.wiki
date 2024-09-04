@@ -1,4 +1,3 @@
-# Rapports d'incident
 ## [12.04.2024] - [Frontend]
 ### Résumé de l'Incident
 Le site en anglais de l'application vitrine était indisponible en raison d'une mauvaise utilisation de la bibliothèque de traduction i18n. L'incident a été détecté et résolu rapidement sans impact financier majeur.
