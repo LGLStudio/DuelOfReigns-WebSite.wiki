@@ -1,1 +1,1 @@
-Welcome to the DuelOfReigns-WebSite wiki!
+Welcome to the Duel Of Reigns wiki!
