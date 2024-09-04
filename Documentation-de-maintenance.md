@@ -1,60 +1,65 @@
-# Gestion d'incident
-## Rapports d'incident
-### [12.04.2024] - [Frontend]
-#### Résumé de l'Incident
-Le site en anglais de l'application vitrine était indisponible en raison d'une mauvaise utilisation de la bibliothèque de traduction i18n. L'incident a été détecté et résolu rapidement sans impact financier majeur.
+# Documentation de Maintenance
 
-#### Chronologie
-- **09h30** : Détection de l’incident et notification du développeur frontend.
-- **10h00** : Résolution complète et clôture de l’incident.
+## Objectifs
+Cette documentation de maintenance vise à fournir des directives claires pour la gestion des incidents, la mise à jour des composants, et les procédures de maintenance régulières pour assurer la fiabilité, la disponibilité et la performance du site vitrine et des services associés (frontend sur Vercel, backend sur AWS EC2, et intégration Stripe).
 
-#### Impact
-- Les utilisateurs de la version anglaise de l'application vitrine ont été affectés par cet incident.
-- Pas de coût potentiel identifié en raison de l'absence d'une mise en œuvre à l'étranger.
+## Table des Matières
+1. [Gestion des Incidents](#gestion-des-incidents)
+2. [Procédures de Maintenance](#procédures-de-maintenance)
+3. [Mises à Jour des Composants](#mises-à-jour-des-composants)
+4. [Surveillance et Vérifications](#surveillance-et-vérifications)
+5. [Bonnes Pratiques](#bonnes-pratiques)
 
-#### Cause Racine
-- Mauvaise utilisation de la bibliothèque de traduction i18n, entraînant une indisponibilité des traductions pour la version anglaise du site.
+## Gestion des Incidents
 
-#### Améliorations et Actions Correctives
-- Un balayage complet du site sera effectué par un tiers pour vérifier les éventuels manquements dans l'utilisation de la bibliothèque i18n.
+### 1. Détection et Notification
+- Les incidents sont détectés par des tests manuels réguliers ou par des utilisateurs internes avant le lancement public.
+- Dès la détection d'un incident, l'équipe concernée (Frontend, Backend, SRE) doit être immédiatement notifiée via les canaux de communication internes (Slack, Email).
 
-#### Leçons Apprises
-- Il est essentiel de prévoir, dans la mesure du possible, l'inclusion de tests unitaires et de tests utilisateur systématiques pour éviter ce type de problème à l'avenir.
+### 2. Classification des Incidents
+- **Critique** : Affecte directement les fonctionnalités principales (ex. : téléchargement du launcher, transactions Stripe).
+- **Majeur** : Affecte des fonctionnalités secondaires mais importantes (ex. : accès aux pages d'information).
+- **Mineur** : Problèmes esthétiques ou fonctionnalités non critiques.
 
-#### Prochaines Étapes
-- Intégrer systématiquement des tests utilisateur après chaque mise à jour de l'application pour vérifier la bonne implémentation des fonctionnalités et des traductions.
+### 3. Procédures de Réponse
+- **Identification** : Définir rapidement la cause de l'incident à l'aide de logs, de vérifications manuelles ou de diagnostics système.
+- **Mitigation** : Appliquer des actions temporaires pour limiter l'impact (ex. : redirection temporaire, rollback).
+- **Résolution** : Corriger la cause sous-jacente de l'incident.
+- **Communication** : Mettre à jour les parties prenantes sur l'état de l'incident et la résolution.
+- **Post-Mortem** : Rédiger un rapport d'incident pour documenter ce qui s'est passé, les causes, les actions entreprises, et les améliorations futures.
 
+## Procédures de Maintenance
 
-### [02.09.2024] – [Frontend]
+### 1. Maintenance Préventive
+- **Vérifications Hebdomadaires** : Tester les liens critiques (ex. : téléchargement du launcher, paiements Stripe).
+- **Revue des Règles de Sécurité** : Vérifier les configurations des pare-feu et des règles de sécurité AWS pour s'assurer qu'il n'y a pas de blocages non intentionnels.
 
-#### Résumé de l'Incident
-Un lien mort sur le site vitrine empêchant le téléchargement du launcher du jeu. L'incident a été causé par une erreur dans l'URL du fichier de téléchargement lors d'une récente mise à jour du frontend. Le problème a été résolu en mettant à jour le lien avec la bonne URL.
+### 2. Maintenance Corrective
+- **Réparations** : En cas d'incident, appliquer les correctifs nécessaires rapidement selon les procédures de réponse.
+- **Mises à Jour Correctives** : Appliquer les correctifs de sécurité et de performance identifiés.
 
-#### Chronologie
-- **15h00** : Détection de l’incident par un développeur lors d'une vérification manuelle du site vitrine.
-- **15h05** : Notification de l'équipe frontend et investigation immédiate pour identifier la source du problème.
-- **15h10** : Identification de l'erreur dans le lien : l'URL pointait vers un emplacement incorrect sur le serveur de stockage.
-- **15h20** : Mise à jour de l'URL dans le code du site vitrine pour pointer vers la bonne localisation du fichier.
-- **15h25** : Vérification des modifications et validation du rétablissement de la fonctionnalité.
-- **15h30** : Résolution complète et clôture de l’incident.
+## Mises à Jour des Composants
 
-#### Impact
-- Les utilisateurs étaient incapables de télécharger le launcher du jeu depuis le site vitrine.
-- Impact limité car le site n'est pas encore ouvert au public et ne génère pas de trafic élevé.
-- Pas d'impact sur d'autres fonctionnalités ou services, comme les paiements Stripe.
+### 1. Planification des Mises à Jour
+- **Frontend (Vercel)** : Les mises à jour doivent être testées sur un environnement de staging avant la mise en production.
+- **Backend (AWS EC2)** : Utiliser des instances de staging pour tester les mises à jour des dépendances et configurations.
+- **Stripe** : Valider les nouvelles versions de l'API Stripe sur un environnement de développement avant la mise en production.
 
-#### Cause Racine
-- Une erreur de copie dans l'URL du fichier de téléchargement lors d'une mise à jour du frontend, résultant en un lien mort.
+### 2. Procédures de Déploiement
+- **Déploiement Continu** : Utiliser des pipelines CI/CD pour automatiser le déploiement des mises à jour après les tests de validation.
+- **Rollback** : Préparer des procédures de rollback en cas de défaillance lors d'une mise à jour.
 
-#### Améliorations et Actions Correctives
-- Vérification de tous les liens critiques du site après chaque mise à jour pour s'assurer de leur validité.
-- Mise en place d'un processus de revue de code plus strict incluant la vérification des URL.
+## Surveillance et Vérifications
 
-#### Leçons Apprises
-- Importance de tester les liens de téléchargement, surtout ceux critiques comme le launcher du jeu, après chaque modification du site.
-- Nécessité d’automatiser la vérification des liens avec des outils qui peuvent détecter les URL mortes avant les mises en production.
+### 1. Vérifications Manuelles
+- Effectuer des tests manuels réguliers sur les fonctionnalités critiques du site, y compris les téléchargements et les paiements.
+- Vérifier la connectivité entre le frontend (Vercel) et le backend (AWS EC2) après chaque mise à jour.
 
-#### Prochaines Étapes
-- Intégrer des tests automatisés pour vérifier la validité des liens sur le site vitrine après chaque déploiement.
-- Documenter la procédure de vérification des liens pour qu'elle soit incluse dans les revues de code futures.
+### 2. Automatisation
+- Mettre en place des scripts de vérification automatisés pour tester les liens et la connectivité après chaque déploiement.
+- Considérer l'intégration d'outils de monitoring de base à l'avenir pour une détection proactive des problèmes.
 
+## Bonnes Pratiques
+- **Documentation** : Maintenir à jour la documentation de toutes les procédures et configurations. Utiliser le Wiki GitHub pour centraliser ces informations.
+- **Revue de Code** : Inclure des vérifications spécifiques des liens et configurations critiques lors des revues de code.
+- **Tests Réguliers** : Mettre en place des tests automatisés et manuels pour vérifier la fonctionnalité des principales caractéristiques du site après chaque changement.
