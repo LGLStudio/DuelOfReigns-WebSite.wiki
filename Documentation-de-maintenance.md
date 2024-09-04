@@ -38,23 +38,23 @@ Un lien mort sur le site vitrine empêchant le téléchargement du launcher du j
 - **15h25** : Vérification des modifications et validation du rétablissement de la fonctionnalité.
 - **15h30** : Résolution complète et clôture de l’incident.
 
-## Impact
+#### Impact
 - Les utilisateurs étaient incapables de télécharger le launcher du jeu depuis le site vitrine.
 - Impact limité car le site n'est pas encore ouvert au public et ne génère pas de trafic élevé.
 - Pas d'impact sur d'autres fonctionnalités ou services, comme les paiements Stripe.
 
-## Cause Racine
+#### Cause Racine
 - Une erreur de copie dans l'URL du fichier de téléchargement lors d'une mise à jour du frontend, résultant en un lien mort.
 
-## Améliorations et Actions Correctives
+#### Améliorations et Actions Correctives
 - Vérification de tous les liens critiques du site après chaque mise à jour pour s'assurer de leur validité.
 - Mise en place d'un processus de revue de code plus strict incluant la vérification des URL.
 
-## Leçons Apprises
+#### Leçons Apprises
 - Importance de tester les liens de téléchargement, surtout ceux critiques comme le launcher du jeu, après chaque modification du site.
 - Nécessité d’automatiser la vérification des liens avec des outils qui peuvent détecter les URL mortes avant les mises en production.
 
-## Prochaines Étapes
+#### Prochaines Étapes
 - Intégrer des tests automatisés pour vérifier la validité des liens sur le site vitrine après chaque déploiement.
 - Documenter la procédure de vérification des liens pour qu'elle soit incluse dans les revues de code futures.
 
