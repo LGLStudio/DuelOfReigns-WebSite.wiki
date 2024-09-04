@@ -1,7 +1,7 @@
 # Documentation de Maintenance
 
 ## Rapports d'incident
-Pour consulter les rapports d'incident voir [Voir la page Gestion des Incidents](Gestion-des-Incidents)
+Pour consulter les rapports d'incident voir [Voir la page Gestion des Incidents](Rapports-d'incident)
 
 
 ## Objectifs
